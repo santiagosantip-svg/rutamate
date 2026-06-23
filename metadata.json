@@ -1,0 +1,6 @@
+{
+  "name": "RutaMate",
+  "description": "Una plataforma interactiva de carpooling consciente y sustentable con gamificación mediante EcoPuntos, diseñada para reducir la congestión y fomentar viajes compartidos seguros.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-50: #E8F4FF;
+  --color-primary-100: #C4E1FF;
+  --color-primary-500: #0078D4;
+  --color-primary-700: #005A9E;
+  --color-primary-900: #003D6B;
+  --color-primary: #005faa;
+  --color-primary-container: #0078d4;
+  --color-on-primary-container: #ffffff;
+
+  --color-secondary: #006e2d;
+  --color-secondary-container: #7cf994;
+  --color-on-secondary-container: #007230;
+
+  --color-tertiary: #00667f;
+  --color-tertiary-container: #00819f;
+  --color-tertiary-fixed: #b7eaff;
+  --color-on-tertiary-fixed-variant: #004e61;
+
+  --color-success: #16A34A;
+  --color-warning: #EA580C;
+  --color-error: #DC2626;
+  --color-info: #0891B2;
+
+  --color-neutral-600: #616161;
+  --color-neutral-700: #424242;
+  --color-neutral-900: #212121;
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* Custom interactive animation classes for modern Tactile styling */
+.progress-shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2.5s infinite linear;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+.animate-float {
+  animation: float-around 3s ease-in-out infinite;
+}
+
+@keyframes float-around {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.confetti {
+  animation: confetti-fall 4s linear forwards;
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(600px) rotate(360deg); opacity: 0; }
+}
+
+/* Splash screen cover */
+@keyframes splash-logo-in {
+  from { opacity: 0; transform: scale(0.88) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes splash-leaf-in {
+  from { opacity: 0; transform: scale(0.6) rotate(-20deg); }
+  to { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes splash-tagline-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes splash-route-draw {
+  from { stroke-dashoffset: 180; opacity: 0.3; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes splash-glow-pulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.05); }
+}
+
+@keyframes splash-screen-out {
+  from { opacity: 1; }
+  to { opacity: 0; visibility: hidden; }
+}
+
+.splash-logo {
+  animation: splash-logo-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.splash-leaf {
+  animation: splash-leaf-in 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both,
+    float-around 2.8s ease-in-out 1s infinite;
+}
+
+.splash-wordmark {
+  animation: splash-tagline-in 0.6s ease-out 0.35s both;
+}
+
+.splash-tagline {
+  animation: splash-tagline-in 0.6s ease-out 0.5s both;
+}
+
+.splash-route-line {
+  stroke-dasharray: 180;
+  animation: splash-route-draw 1.2s ease-out 0.55s both;
+}
+
+.splash-glow {
+  animation: splash-glow-pulse 3s ease-in-out infinite;
+}
+
+.splash-glow-delayed {
+  animation: splash-glow-pulse 3s ease-in-out 1.2s infinite;
+}
+
+.splash-screen-exit {
+  animation: splash-screen-out 0.55s ease-in forwards;
+  pointer-events: none;
+}
+
+/* Applet Viewport Container for clean mobile showcase standard on desktop if opened there */
+body {
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  background-color: #fbf9f8;
+  color: #1b1c1c;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/*
+ * Breakpoints (Tailwind defaults + design system rutamate-design.md)
+ * sm: 640px  — móvil grande
+ * md: 768px  — tablet (8 cols, margen 16px)
+ * lg: 1024px — desktop (sidebar + grillas amplias)
+ * xl: 1280px — desktop ancho (contenedor max 1200px en AppShell)
+ */
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.safe-area-pb {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
